@@ -322,34 +322,12 @@
   // Ornaments that close each stroke of the monogram.
   function finishLogoStroke(strokeIndex, i) {
     const end = logo.samples[i];
-    const angle = sampleAngle(i);
     const size = clamp(logo.scale * 22, 3.5, 6);
     if (strokeIndex === 0) {
       const start = logo.samples.find(s => s.stroke === 0);
       drawBud(start.x, start.y, sampleAngle(0) + Math.PI, size);
-    } else if (strokeIndex === 1) {
-      drawTendril(end.x, end.y, angle, logo.scale, chance(0.5) ? 1 : -1);
-    } else {
+    } else if (strokeIndex === 2) {
       drawFlower(end.x, end.y, size * 0.8, ROSE);
-    }
-  }
-
-  // A hairline that runs on from a stroke's end and winds into a spiral.
-  function drawTendril(x, y, angle, scale, curl) {
-    const steps = Math.round(90 * scale);
-    ctx.strokeStyle = hsla(INK, 0.55);
-    for (let i = 0; i < steps; i++) {
-      const t = i / steps;
-      const nx = x + Math.cos(angle) * 0.9;
-      const ny = y + Math.sin(angle) * 0.9;
-      ctx.lineWidth = Math.max(0.25, logo.width * 0.6 * (1 - t));
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(nx, ny);
-      ctx.stroke();
-      x = nx;
-      y = ny;
-      angle += curl * (0.005 + 0.2 * t * t);
     }
   }
 
